@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Aurum</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --card2:#f8fafc;
+  --text:#0f172a;
+  --muted:#64748b;
+  --border:#e2e8f0;
+
+  --primary:#0057ff;
+  --primary2:#0042c7;
+
+  --success:#16a34a;
+  --danger:#dc2626;
+
+  --shadow:0 10px 30px rgba(0,0,0,.08);
+
+  --sidebar-width:260px;
+}
+
+body.dark{
+  --bg:#071120;
+  --card:#0f172a;
+  --card2:#111c31;
+  --text:#f8fafc;
+  --muted:#94a3b8;
+  --border:#1e293b;
+
+  --primary:#4f8cff;
+  --primary2:#2b68ea;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+
+button,input,select{
+  font-family:'Inter',sans-serif;
+}
+
+.hidden{
+  display:none !important;
+}
+
+/* ======================
+GLOBAL
+====================== */
+
+.btn{
+  width:100%;
+  border:none;
+  padding:15px;
+  border-radius:16px;
+  cursor:pointer;
+  font-weight:700;
+  font-size:15px;
+  transition:.2s;
+}
+
+.btn:hover{
+  transform:translateY(-1px);
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:white;
+}
+
+.btn-outline{
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--text);
+}
+
+.input-group{
+  margin-bottom:18px;
+}
+
+.input-group label{
+  display:block;
+  margin-bottom:8px;
+  font-size:14px;
+  font-weight:600;
+}
+
+.input-group input,
+.input-group select{
+  width:100%;
+  border:1px solid var(--border);
+  background:var(--card2);
+  padding:15px;
+  border-radius:16px;
+  color:var(--text);
+  outline:none;
+}
+
+.grid-2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+
+@media(max-width:700px){
+  .grid-2{
+    grid-template-columns:1fr;
+  }
+}
+
+/* ======================
+THEME BUTTON
+====================== */
+
+.theme-btn{
+  position:fixed;
+  top:20px;
+  right:20px;
+  z-index:999;
+  width:auto;
+  padding:12px 18px;
+  border-radius:999px;
+  background:var(--card);
+  border:1px solid var(--border);
+  color:var(--text);
+  box-shadow:var(--shadow);
+}
+
+/* ======================
+AUTH
+====================== */
+
+#auth-page,
+#kyc-page{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.auth-card{
+  width:100%;
+  max-width:500px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:35px;
+  box-shadow:var(--shadow);
+}
+
+.logo{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.logo h1{
+  font-size:44px;
+  color:var(--primary);
+}
+
+.logo p{
+  color:var(--muted);
+  margin-top:8px;
+}
+
+.tabs{
+  display:flex;
+  gap:10px;
+  margin-bottom:25px;
+  background:var(--card2);
+  padding:8px;
+  border-radius:18px;
+}
+
+.tab{
+  flex:1;
+  padding:12px;
+  border:none;
+  border-radius:12px;
+  background:transparent;
+  color:var(--muted);
+  font-weight:700;
+}
+
+.tab.active{
+  background:var(--primary);
+  color:white;
+}
+
+/* ======================
+APP
+====================== */
+
+#app-page{
+  display:flex;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+  width:var(--sidebar-width);
+  min-height:100vh;
+  background:var(--card);
+  border-right:1px solid var(--border);
+  padding:24px;
+  position:fixed;
+  left:0;
+  top:0;
+}
+
+.sidebar-logo{
+  font-size:34px;
+  font-weight:800;
+  color:var(--primary);
+  margin-bottom:30px;
+}
+
+.nav{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.nav button{
+  border:none;
+  background:transparent;
+  padding:15px;
+  border-radius:16px;
+  text-align:left;
+  font-weight:700;
+  color:var(--text);
+  cursor:pointer;
+}
+
+.nav button.active{
+  background:var(--primary);
+  color:white;
+}
+
+.sidebar-bottom{
+  margin-top:30px;
+  border-top:1px solid var(--border);
+  padding-top:20px;
+}
+
+.main{
+  flex:1;
+  margin-left:var(--sidebar-width);
+  padding:30px;
+}
+
+.section{
+  display:none;
+}
+
+.section.active{
+  display:block;
+}
+
+.hero{
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:white;
+  padding:35px;
+  border-radius:30px;
+  margin-bottom:25px;
+}
+
+.hero h2{
+  font-size:56px;
+  margin:12px 0;
+}
+
+.quick-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  margin-bottom:25px;
+}
+
+.quick-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:30px;
+  text-align:center;
+  cursor:pointer;
+}
+
+.quick-card span{
+  display:block;
+  font-size:30px;
+  margin-bottom:10px;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:25px;
+}
+
+.txn{
+  display:flex;
+  justify-content:space-between;
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.credit{
+  color:var(--success);
+  font-weight:700;
+}
+
+.debit{
+  color:var(--danger);
+  font-weight:700;
+}
+
+.bank-card{
+  max-width:420px;
+  background:linear-gradient(135deg,#111827,#1e40af);
+  color:white;
+  border-radius:28px;
+  padding:30px;
+}
+
+.card-number{
+  font-size:28px;
+  margin:30px 0;
+  letter-spacing:4px;
+}
+
+/* ======================
+RESPONSIVE
+====================== */
+
+@media(max-width:1100px){
+
+  .quick-grid{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .cards{
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:900px){
+
+  #app-page{
+    flex-direction:column;
+  }
+
+  .sidebar{
+    position:relative;
+    width:100%;
+    min-height:auto;
+  }
+
+  .main{
+    margin-left:0;
+  }
+
+  .nav{
+    flex-direction:row;
+    flex-wrap:wrap;
+  }
+}
+
+@media(max-width:600px){
+
+  .quick-grid{
+    grid-template-columns:1fr;
+  }
+
+  .hero h2{
+    font-size:38px;
+  }
+
+  .main{
+    padding:15px;
+  }
+
+  .auth-card{
+    padding:25px;
+  }
+}
+
+/* ======================
+TOAST
+====================== */
+
+.toast{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  color:white;
+  padding:15px 20px;
+  border-radius:16px;
+  font-weight:700;
+  display:none;
+  z-index:9999;
+}
+
+.toast.success{
+  background:var(--success);
+}
+
+.toast.error{
+  background:var(--danger);
+}
+
+</style>
+</head>
+
+<body>
+
+<button class="theme-btn" onclick="toggleTheme()" id="themeBtn">
+🌙 Dark Mode
+</button>
+
+<!-- =========================
+AUTH PAGE
+========================= -->
+
+<div id="auth-page">
+
+  <div class="auth-card">
+
+    <div class="logo">
+      <h1>Aurum</h1>
+      <p>Modern Digital Banking</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" id="loginTab">
+        Login
+      </button>
+
+      <button class="tab" id="registerTab">
+        Create Account
+      </button>
+    </div>
+
+    <!-- LOGIN -->
+
+    <div id="loginForm">
+
+      <div class="input-group">
+        <label>Phone Number</label>
+        <input type="text" id="login-phone">
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="login-password">
+      </div>
+
+      <button class="btn btn-primary" onclick="login()">
+        Login
+      </button>
+
+    </div>
+
+    <!-- REGISTER -->
+
+    <div id="registerForm" class="hidden">
+
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" id="reg-email">
+      </div>
+
+      <div class="input-group">
+        <label>Phone Number</label>
+        <input type="text" id="reg-phone">
+      </div>
+
+      <div class="grid-2">
+
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="reg-password">
+        </div>
+
+        <div class="input-group">
+          <label>Confirm Password</label>
+          <input type="password" id="reg-confirm">
+        </div>
+
+      </div>
+
+      <button class="btn btn-primary" onclick="register()">
+        Continue
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+<!-- =========================
+KYC PAGE
+========================= -->
+
+<div id="kyc-page" class="hidden">
+
+  <div class="auth-card">
+
+    <div class="logo">
+      <h1>KYC</h1>
+      <p>Complete Your Verification</p>
+    </div>
+
+    <div class="grid-2">
+
+      <div class="input-group">
+        <label>First Name</label>
+        <input type="text" id="firstName">
+      </div>
+
+      <div class="input-group">
+        <label>Middle Name</label>
+        <input type="text" id="middleName">
+      </div>
+
+    </div>
+
+    <div class="input-group">
+      <label>Surname</label>
+      <input type="text" id="surname">
+    </div>
+
+    <div class="input-group">
+      <label>Address</label>
+      <input type="text" id="address">
+    </div>
+
+    <div class="grid-2">
+
+      <div class="input-group">
+        <label>Date Of Birth</label>
+        <input type="date" id="dob">
+      </div>
+
+      <div class="input-group">
+        <label>Gender</label>
+
+        <select id="gender">
+          <option value="">Select Gender</option>
+          <option>Male</option>
+          <option>Female</option>
+        </select>
+
+      </div>
+
+    </div>
+
+    <div class="grid-2">
+
+      <div class="input-group">
+        <label>NIN</label>
+        <input type="text" id="nin">
+      </div>
+
+      <div class="input-group">
+        <label>BVN</label>
+        <input type="text" id="bvn">
+      </div>
+
+    </div>
+
+    <button class="btn btn-primary" onclick="completeKYC()">
+      Complete Setup
+    </button>
+
+  </div>
+
+</div>
+
+<!-- =========================
+APP PAGE
+========================= -->
+
+<div id="app-page" class="hidden">
+
+  <!-- SIDEBAR -->
+
+  <div class="sidebar">
+
+    <div class="sidebar-logo">
+      Aurum
+    </div>
+
+    <div class="nav">
+
+      <button class="nav-btn active" data-section="dashboard">
+        Dashboard
+      </button>
+
+      <button class="nav-btn" data-section="transactions">
+        Transactions
+      </button>
+
+      <button class="nav-btn" data-section="deposit">
+        Deposit
+      </button>
+
+      <button class="nav-btn" data-section="withdraw">
+        Withdraw
+      </button>
+
+      <button class="nav-btn" data-section="transfer">
+        Transfer
+      </button>
+
+      <button class="nav-btn" data-section="card">
+        My Card
+      </button>
+
+      <button class="nav-btn" data-section="settings">
+        Settings
+      </button>
+
+    </div>
+
+    <div class="sidebar-bottom">
+
+      <h3 id="sidebar-name">
+        User
+      </h3>
+
+      <p id="sidebar-phone">
+        —
+      </p>
+
+      <br>
+
+      <button class="btn btn-outline" onclick="logout()">
+        Logout
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- MAIN -->
+
+  <div class="main">
+
+    <!-- DASHBOARD -->
+
+    <section class="section active" id="dashboard">
+
+      <div class="hero">
+
+        <small>Available Balance</small>
+
+        <h2 id="balance">
+          $5000.00
+        </h2>
+
+        <p id="welcomeName">
+          Welcome Back
+        </p>
+
+      </div>
+
+      <div class="quick-grid">
+
+        <div class="quick-card" onclick="openSection('deposit')">
+          <span>⬇</span>
+          Deposit
+        </div>
+
+        <div class="quick-card" onclick="openSection('withdraw')">
+          <span>⬆</span>
+          Withdraw
+        </div>
+
+        <div class="quick-card" onclick="openSection('transfer')">
+          <span>⇄</span>
+          Transfer
+        </div>
+
+        <div class="quick-card" onclick="openSection('card')">
+          <span>💳</span>
+          Card
+        </div>
+
+      </div>
+
+      <div class="cards">
+
+        <div class="card">
+
+          <h3 style="margin-bottom:20px;">
+            Recent Transactions
+          </h3>
+
+          <div id="txnList"></div>
+
+        </div>
+
+        <div class="card">
+
+          <h3 style="margin-bottom:20px;">
+            Account Info
+          </h3>
+
+          <div class="txn">
+            <span>Status</span>
+            <strong>Verified</strong>
+          </div>
+
+          <div class="txn">
+            <span>KYC</span>
+            <strong>Tier 3</strong>
+          </div>
+
+          <div class="txn">
+            <span>Currency</span>
+            <strong>USD</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- DEPOSIT -->
+
+    <section class="section" id="deposit">
+
+      <h1 style="margin-bottom:20px;">
+        Deposit Funds
+      </h1>
+
+      <div class="card" style="max-width:500px;">
+
+        <div class="input-group">
+          <label>Amount</label>
+          <input type="number" id="depositAmount">
+        </div>
+
+        <button class="btn btn-primary" onclick="deposit()">
+          Deposit
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- WITHDRAW -->
+
+    <section class="section" id="withdraw">
+
+      <h1 style="margin-bottom:20px;">
+        Withdraw Funds
+      </h1>
+
+      <div class="card" style="max-width:500px;">
+
+        <div class="input-group">
+          <label>Amount</label>
+          <input type="number" id="withdrawAmount">
+        </div>
+
+        <button class="btn btn-primary" onclick="withdrawMoney()">
+          Withdraw
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- TRANSFER -->
+
+    <section class="section" id="transfer">
+
+      <h1 style="margin-bottom:20px;">
+        Transfer Money
+      </h1>
+
+      <div class="card" style="max-width:500px;">
+
+        <div class="input-group">
+          <label>Recipient</label>
+          <input type="text" id="recipient">
+        </div>
+
+        <div class="input-group">
+          <label>Amount</label>
+          <input type="number" id="transferAmount">
+        </div>
+
+        <button class="btn btn-primary" onclick="transferMoney()">
+          Send Money
+        </button>
+
+      </div>
+
+    </section>
+        <!-- TRANSACTIONS -->
+
+    <section class="section" id="transactions">
+
+      <h1 style="margin-bottom:20px;">
+        Transactions
+      </h1>
+
+      <div class="card">
+
+        <div id="allTransactions"></div>
+
+      </div>
+
+    </section>
+
+    <!-- CARD -->
+
+    <section class="section" id="card">
+
+      <h1 style="margin-bottom:20px;">
+        My Card
+      </h1>
+
+      <div class="bank-card">
+
+        <small>Aurum Platinum</small>
+
+        <div class="card-number">
+          4587 5544 8822 1100
+        </div>
+
+        <h3 id="cardName">
+          JOHN DOE
+        </h3>
+
+      </div>
+
+    </section>
+
+    <!-- SETTINGS -->
+
+    <section class="section" id="settings">
+
+      <h1 style="margin-bottom:20px;">
+        Settings
+      </h1>
+
+      <div class="card">
+
+        <div class="txn">
+          <span>Full Name</span>
+          <strong id="settings-name"></strong>
+        </div>
+
+        <div class="txn">
+          <span>Email</span>
+          <strong id="settings-email"></strong>
+        </div>
+
+        <div class="txn">
+          <span>Phone</span>
+          <strong id="settings-phone"></strong>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</div>
+
+<!-- TOAST -->
+
+<div class="toast success" id="toast"></div>
+
+<script>
+
+/* ======================
+STATE
+====================== */
+
+let currentUser = null;
+let balance = 5000;
+let transactions = [];
+
+/* ======================
+THEME
+====================== */
+
+function toggleTheme(){
+
+  document.body.classList.toggle("dark");
+
+  const dark =
+  document.body.classList.contains("dark");
+
+  localStorage.setItem(
+    "theme",
+    dark ? "dark" : "light"
+  );
+
+  document.getElementById("themeBtn").innerHTML =
+  dark ? "☀ Light Mode" : "🌙 Dark Mode";
+}
+
+(function(){
+
+  const saved = localStorage.getItem("theme");
+
+  if(saved === "dark"){
+    document.body.classList.add("dark");
+
+    document.getElementById("themeBtn").innerHTML =
+    "☀ Light Mode";
+  }
+
+})();
+
+/* ======================
+TOAST
+====================== */
+
+function showToast(message,type="success"){
+
+  const toast = document.getElementById("toast");
+
+  toast.innerText = message;
+
+  toast.className = "toast " + type;
+
+  toast.style.display = "block";
+
+  setTimeout(()=>{
+    toast.style.display = "none";
+  },3000);
+}
+
+/* ======================
+TABS
+====================== */
+
+const loginTab = document.getElementById("loginTab");
+const registerTab = document.getElementById("registerTab");
+
+loginTab.onclick = ()=>{
+
+  loginTab.classList.add("active");
+  registerTab.classList.remove("active");
+
+  document.getElementById("loginForm")
+  .classList.remove("hidden");
+
+  document.getElementById("registerForm")
+  .classList.add("hidden");
+};
+
+registerTab.onclick = ()=>{
+
+  registerTab.classList.add("active");
+  loginTab.classList.remove("active");
+
+  document.getElementById("registerForm")
+  .classList.remove("hidden");
+
+  document.getElementById("loginForm")
+  .classList.add("hidden");
+};
+
+/* ======================
+REGISTER
+====================== */
+
+function register(){
+
+  const email =
+  document.getElementById("reg-email").value.trim();
+
+  const phone =
+  document.getElementById("reg-phone").value.trim();
+
+  const password =
+  document.getElementById("reg-password").value.trim();
+
+  const confirm =
+  document.getElementById("reg-confirm").value.trim();
+
+  if(!email || !phone || !password || !confirm){
+    showToast("Fill all fields","error");
+    return;
+  }
+
+  if(password !== confirm){
+    showToast("Passwords do not match","error");
+    return;
+  }
+
+  const tempUser = {
+    email,
+    phone,
+    password
+  };
+
+  localStorage.setItem(
+    "temp-aurum-user",
+    JSON.stringify(tempUser)
+  );
+
+  document.getElementById("auth-page")
+  .classList.add("hidden");
+
+  document.getElementById("kyc-page")
+  .classList.remove("hidden");
+
+  showToast("Continue KYC");
+}
+
+/* ======================
+KYC
+====================== */
+
+function completeKYC(){
+
+  const firstName =
+  document.getElementById("firstName").value.trim();
+
+  const middleName =
+  document.getElementById("middleName").value.trim();
+
+  const surname =
+  document.getElementById("surname").value.trim();
+
+  const address =
+  document.getElementById("address").value.trim();
+
+  const dob =
+  document.getElementById("dob").value;
+
+  const gender =
+  document.getElementById("gender").value;
+
+  const nin =
+  document.getElementById("nin").value.trim();
+
+  const bvn =
+  document.getElementById("bvn").value.trim();
+
+  if(
+    !firstName ||
+    !surname ||
+    !address ||
+    !dob ||
+    !gender ||
+    !nin ||
+    !bvn
+  ){
+    showToast("Complete KYC","error");
+    return;
+  }
+
+  if(nin.length !== 11){
+    showToast("Invalid NIN","error");
+    return;
+  }
+
+  if(bvn.length !== 11){
+    showToast("Invalid BVN","error");
+    return;
+  }
+    const tempUser = JSON.parse(
+    localStorage.getItem("temp-aurum-user")
+  );
+
+  const fullName =
+  `${firstName} ${middleName} ${surname}`;
+
+  const user = {
+
+    fullName,
+    firstName,
+    middleName,
+    surname,
+    address,
+    dob,
+    gender,
+    nin,
+    bvn,
+
+    email:tempUser.email,
+    phone:tempUser.phone,
+    password:tempUser.password,
+
+    balance:5000
+
+  };
+
+  localStorage.setItem(
+    "aurum-user",
+    JSON.stringify(user)
+  );
+
+  localStorage.removeItem(
+    "temp-aurum-user"
+  );
+
+  document.getElementById("kyc-page")
+  .classList.add("hidden");
+
+  document.getElementById("auth-page")
+  .classList.remove("hidden");
+
+  loginTab.click();
+
+  showToast("KYC completed successfully");
+}
+
+/* ======================
+LOGIN
+====================== */
+
+function login(){
+
+  const phone =
+  document.getElementById("login-phone").value.trim();
+
+  const password =
+  document.getElementById("login-password").value.trim();
+
+  const savedUser = JSON.parse(
+    localStorage.getItem("aurum-user")
+  );
+
+  if(!savedUser){
+    showToast("No account found","error");
+    return;
+  }
+
+  if(
+    phone !== savedUser.phone ||
+    password !== savedUser.password
+  ){
+    showToast("Invalid login details","error");
+    return;
+  }
+
+  currentUser = savedUser;
+
+  balance = savedUser.balance || 5000;
+
+  enterApp();
+
+  showToast("Login successful");
+}
+
+/* ======================
+ENTER APP
+====================== */
+
+function enterApp(){
+
+  document.getElementById("auth-page")
+  .classList.add("hidden");
+
+  document.getElementById("app-page")
+  .classList.remove("hidden");
+
+  const name = currentUser.fullName;
+
+  document.getElementById("sidebar-name")
+  .innerText = name;
+
+  document.getElementById("sidebar-phone")
+  .innerText = currentUser.phone;
+
+  document.getElementById("welcomeName")
+  .innerText =
+  `Welcome back, ${name}`;
+
+  document.getElementById("cardName")
+  .innerText =
+  name.toUpperCase();
+
+  document.getElementById("settings-name")
+  .innerText = name;
+
+  document.getElementById("settings-email")
+  .innerText = currentUser.email;
+
+  document.getElementById("settings-phone")
+  .innerText = currentUser.phone;
+
+  updateBalance();
+}
+
+/* ======================
+LOGOUT
+====================== */
+
+function logout(){
+
+  currentUser = null;
+
+  document.getElementById("app-page")
+  .classList.add("hidden");
+
+  document.getElementById("auth-page")
+  .classList.remove("hidden");
+
+  showToast("Logged out");
+}
+
+/* ======================
+NAVIGATION
+====================== */
+
+function openSection(section){
+
+  document.querySelectorAll(".section")
+  .forEach(s=>s.classList.remove("active"));
+
+  document.getElementById(section)
+  .classList.add("active");
+
+  document.querySelectorAll(".nav-btn")
+  .forEach(btn=>btn.classList.remove("active"));
+
+  document.querySelector(
+    `[data-section="${section}"]`
+  ).classList.add("active");
+}
+
+document.querySelectorAll(".nav-btn")
+.forEach(btn=>{
+
+  btn.addEventListener("click",()=>{
+
+    openSection(btn.dataset.section);
+
+  });
+
+});
+
+/* ======================
+BALANCE
+====================== */
+
+function updateBalance(){
+
+  document.getElementById("balance")
+  .innerText =
+  "$" + balance.toFixed(2);
+}
+
+/* ======================
+TRANSACTIONS
+====================== */
+
+function addTransaction(type,amount){
+
+  transactions.unshift({
+    type,
+    amount
+  });
+
+  renderTransactions();
+}
+
+function renderTransactions(){
+
+  const txnList =
+  document.getElementById("txnList");
+
+  const all =
+  document.getElementById("allTransactions");
+
+  if(transactions.length === 0){
+
+    txnList.innerHTML =
+    "<p>No transactions yet</p>";
+
+    all.innerHTML =
+    "<p>No transactions yet</p>";
+
+    return;
+  }
+
+  const html = transactions.map(t=>`
+
+    <div class="txn">
+
+      <div>
+        <strong>${t.type}</strong>
+      </div>
+
+      <div class="${
+        t.type.includes("Deposit")
+        ? "credit"
+        : "debit"
+      }">
+
+      ${
+        t.type.includes("Deposit")
+        ? "+"
+        : "-"
+      }
+
+      $${t.amount}
+
+      </div>
+
+    </div>
+
+  `).join("");
+
+  txnList.innerHTML = html;
+  all.innerHTML = html;
+}
+/* ======================
+DEPOSIT
+====================== */
+
+function deposit(){
+
+  const amount =
+  parseFloat(
+    document.getElementById("depositAmount").value
+  );
+
+  if(!amount || amount <= 0){
+    showToast("Invalid amount","error");
+    return;
+  }
+
+  balance += amount;
+
+  currentUser.balance = balance;
+
+  localStorage.setItem(
+    "aurum-user",
+    JSON.stringify(currentUser)
+  );
+
+  updateBalance();
+
+  addTransaction("Deposit",amount);
+
+  showToast("Deposit successful");
+
+  document.getElementById("depositAmount").value = "";
+}
+
+/* ======================
+WITHDRAW
+====================== */
+
+function withdrawMoney(){
+
+  const amount =
+  parseFloat(
+    document.getElementById("withdrawAmount").value
+  );
+
+  if(!amount || amount <= 0){
+    showToast("Invalid amount","error");
+    return;
+  }
+
+  if(amount > balance){
+    showToast("Insufficient funds","error");
+    return;
+  }
+
+  balance -= amount;
+
+  currentUser.balance = balance;
+
+  localStorage.setItem(
+    "aurum-user",
+    JSON.stringify(currentUser)
+  );
+
+  updateBalance();
+
+  addTransaction("Withdrawal",amount);
+
+  showToast("Withdrawal successful");
+
+  document.getElementById("withdrawAmount").value = "";
+}
+
+/* ======================
+TRANSFER
+====================== */
+
+function transferMoney(){
+
+  const recipient =
+  document.getElementById("recipient").value.trim();
+
+  const amount =
+  parseFloat(
+    document.getElementById("transferAmount").value
+  );
+
+  if(!recipient || !amount){
+    showToast("Fill all fields","error");
+    return;
+  }
+
+  if(amount > balance){
+    showToast("Insufficient funds","error");
+    return;
+  }
+
+  balance -= amount;
+
+  currentUser.balance = balance;
+
+  localStorage.setItem(
+    "aurum-user",
+    JSON.stringify(currentUser)
+  );
+
+  updateBalance();
+
+  addTransaction(
+    `Transfer to ${recipient}`,
+    amount
+  );
+
+  showToast("Transfer successful");
+
+  document.getElementById("recipient").value = "";
+  document.getElementById("transferAmount").value = "";
+}
+
+</script>
+
+</body>
+</html>
