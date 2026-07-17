@@ -12,7 +12,7 @@ spec = importlib.util.spec_from_file_location("simple_banking", str(MODULE_PATH)
 simple_banking = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(simple_banking)
 
-app = FastAPI()
+app = FastAPI(title="Aurum API")
 
 app.add_middleware(
     CORSMiddleware,
@@ -22,7 +22,7 @@ app.add_middleware(
 )
 
 db_manager = simple_banking.DatabaseManager()
-bank = simple_banking.Bank("RichPay API", db_manager)
+bank = simple_banking.Bank("Aurum API", db_manager)
 
 
 # --- MODELS ---
@@ -58,7 +58,7 @@ class AirtimeRequest(BaseModel):
 # --- ROUTES ---
 @app.get("/")
 def root():
-    return {"message": "RichPay API is running"}
+    return {"message": "Aurum API is running"}
 
 
 @app.post("/register")

@@ -15,7 +15,7 @@ app = Flask(__name__)
 
 # Initialize DB manager and bank instance
 db_manager = simple_banking.DatabaseManager()
-bank = simple_banking.Bank("RichPay API", db_manager)
+bank = simple_banking.Bank("Aurum API", db_manager)
 
 
 @app.route("/register", methods=["POST"])

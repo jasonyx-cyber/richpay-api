@@ -859,7 +859,7 @@ def banking_menu(bank: Bank, user: User, account: BankAccount):
 def main():
     try:
         db_manager = DatabaseManager()
-        bank = Bank("RichPay", db_manager)
+        bank = Bank("Aurum", db_manager)
 
         # Authentication phase
         user = auth_menu(bank)
